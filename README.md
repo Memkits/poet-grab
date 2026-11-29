@@ -5,7 +5,7 @@ Poet Grab
 
 ### 用户需要注意
 
-开发与 CI 配对正式 Calcit / procs **0.49.0**。直接依赖为 Respo 0.20.1、UI 0.16.7、js-ffi 0.2.26 和 Reel 0.11.11，传递依赖为 Router 0.12.19。升级后重新严格解析依赖、重启开发服务并刷新。
+开发与 CI 配对正式 Calcit / procs **0.51.0**。直接依赖为 Respo 0.20.2、UI 0.16.8、js-ffi 0.2.27 和 Reel 0.11.13，传递依赖为 Router 0.12.20。升级后重新严格解析依赖、重启开发服务并刷新。
 
 文本输入发送具体 Op，恢复存档时按 CoordKey union 校验组件状态键。业务视图直接派发具体 Op，Reel 面板与快捷键通过独立回调传递具体 Control。开发面板在同一 memo 帧内构造和渲染。
 
@@ -13,7 +13,7 @@ Poet Grab
 
 ### 开发与验证
 
-使用 Calcit 0.49.0、Node.js 24、Yarn 4.18.0。npm 新解析版本等待 60 分钟，无单包豁免；已有锁定版本不重新计算等待时间。
+使用 Calcit 0.51.0、Node.js 24、Yarn 4.18.0。npm 新解析版本等待 60 分钟，无单包豁免；已有锁定版本不重新计算等待时间。
 
 ```bash
 caps --strict --ci
@@ -27,7 +27,7 @@ VITE_BASE_URL=https://cos-sh.tiye.me/Memkits/poet-grab/ yarn build
 
 `yarn build` 先编译并读取 `VITE_BASE_URL`（默认 `./`）。`yarn dev` 先编译再启动 Vite；修改 Calcit 时在另一个终端运行 `yarn watch`，无需 concurrently。仅维护 `calcit.cirru` / `deps.cirru`，原 CI 继续禁止 compact/package 回流，保留 canonical、全部定义、完整 strict、公开合同及原两项测试。
 
-前端产物仅为 `dist/`，PR 使用 `/pr/<number>/<run>/<attempt>/` 隔离前缀及 COS Action v1.2.0 内置公开内容/HTML 引用校验，不新增项目校验脚本。生产任务排队、不取消，并检查当前 main，过期构建跳过 COS 和服务器同步。原 rsync 目标仍为 `rsync-user@tiye.me:/web-assets/repo/Memkits/poet-grab`。本 PR 不合并或部署生产前端。
+前端产物仅为 `dist/`，PR 使用 `/pr/<number>/<run>/<attempt>/` 隔离前缀及 COS Action v1.3.0 内置公开内容/HTML 引用校验，不新增项目校验脚本。生产任务排队、不取消，并检查当前 main，过期构建跳过 COS 和服务器同步。原 rsync 目标仍为 `rsync-user@tiye.me:/web-assets/repo/Memkits/poet-grab`。本 PR 不合并或部署生产前端。
 
 0.35.1 已通过严格依赖解析、全定义、公开定义、完整 strict、原两项测试及构建。此前隔离页面完成合成输入、run 日志、Reel 历史回看、两条记录逐项 Step、Run 与正常刷新恢复，控制台无警告或错误。未重测坏存档保护、60 秒定时保存或共享 key 冲突，不以正常刷新替代这些验收。
 
