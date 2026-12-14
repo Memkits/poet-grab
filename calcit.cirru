@@ -81,11 +81,15 @@
             println "|Running mode:" $ if config/dev? |dev |release
             match (js-ffi.browser/storage-get |workflow)
               (:some raw)
-                try
-                  dispatch! $ schema/Op :hydrate-storage $ schema/decode-store (parse-cirru-edn raw)
-                  fn (message)
-                    hud! |error $ str |Storage-migration-failed: message
-                    raise message
+                match (try-parse-cirru-edn-as raw schema/Store)
+                  (:ok store)
+                    dispatch! $ schema/Op :hydrate-storage store
+                  (:err message)
+                    do
+                      let
+                          hud-err! $ js-cast hud! $ Fn String String (-> Unit) (:features :io :js-ffi)
+                        hud-err! |error $ str |Storage-migration-failed: message
+                      raise message
               (:none) &unit
             render-app!
             add-watch! *reel :changes $ fn (r p) (render-app!)
@@ -158,15 +162,21 @@
           :code $ quote $ defenum Op (:content String) (:hydrate-storage Store)
           :examples $ []
           :schema $ quote EnumDef
+        'StateValue $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defunion StateValue Bool Number String Tag (List respo.schema/CoordKey) (Map respo.schema/CoordKey StateValue)
+          :examples $ []
+          :schema $ quote UnionDef
         'Store $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defstruct Store (:content String)
-            :states $ Map respo.schema/CoordKey Dynamic
+            :states $ Map respo.schema/CoordKey app.schema/StateValue
           :examples $ []
           :schema $ quote StructDef
         'decode-store $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn decode-store (raw)
             decode-map-as
-              if (struct? raw) (&struct:to-map raw) raw
+              match (try-struct->map raw)
+                (:some m) m
+                (:none) raw
               , Store
           :examples $ []
           :schema $ quote $ Fn Input (-> Store) (:generics Input) (:open :decode)
