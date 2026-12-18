@@ -21,7 +21,7 @@
                 textarea $ {} (:value content) (:placeholder |Content)
                   :style $ .merge ui/flex ui/textarea $ {} (:height 320)
                   :on-input $ fn (e d!)
-                    hint-fn $ Fn respo.schema/RespoEvent
+                    fn-type $ Fn respo.schema/RespoEvent
                       Fn Op $ -> Unit
                       -> Unit
                     d! $ Op :content $ decode-map-as (:value e) 'String
@@ -73,9 +73,10 @@
         'dispatch! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn dispatch! (op)
             reset! *reel $ typed/record-op updater @*reel op (generate-id!) (host/now-ms)
+            render-app!
             , &unit
           :examples $ []
-          :schema $ quote $ Fn schema/Op (-> Unit) (:features :js-ffi :state)
+          :schema $ quote $ Fn schema/Op (-> Unit) (:features :io :js-ffi :state)
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! ()
             println "|Running mode:" $ if config/dev? |dev |release
@@ -92,7 +93,6 @@
                       raise message
               (:none) &unit
             render-app!
-            add-watch! *reel :changes $ fn (r p) (render-app!)
             listen-devtools! |k on-control!
             js-ffi.browser/add-event-listener! |beforeunload $ fn (_) (persist-storage!)
             repeat! 60 persist-storage!
