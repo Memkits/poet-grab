@@ -3,6 +3,8 @@ Poet Grab
 
 > 输入文本、记录操作的演示；计划中的诗句抓取功能尚未实现。
 
+源码浏览：<a href="https://repo.calcit-lang.org/calcit-viewer/?repo=Memkits/poet-grab" target="_blank" rel="noopener noreferrer">Calcit Viewer</a>
+
 ### 用户需要注意
 
 开发与 CI 配对正式 Calcit / procs **0.61.0**。直接依赖为 Respo 0.20.7、UI 0.16.12、js-ffi 0.2.34 和 Reel 0.11.18，传递依赖为 Router 0.12.24。升级后重新严格解析依赖、重启开发服务并刷新。
