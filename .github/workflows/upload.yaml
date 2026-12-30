@@ -23,7 +23,7 @@ jobs:
         persist-credentials: false
 
     - name: Set up Node.js
-      uses: actions/setup-node@v6.5.0
+      uses: actions/setup-node@v7.2.0
       with:
         node-version: 24
         package-manager-cache: false
@@ -86,7 +86,7 @@ jobs:
 
     - name: Save tested PR frontend
       if: github.event_name == 'pull_request'
-      uses: actions/upload-artifact@v7.0.1
+      uses: actions/upload-artifact@v7.0.2
       with:
         name: poet-grab-preview
         path: dist
