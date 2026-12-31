@@ -35,7 +35,7 @@
                   Some $ comp-typed-reel (>> states :reel) reel ({}) on-control!
                   , None
           :schema $ quote $ Fn (reel.typed/State Op app.schema/Store)
-            Fn reel.typed/Control (-> Unit) (:features :state)
+            Fn reel.typed/Control (-> Unit) (:features :io :state)
             -> respo.schema/Component
             :features :io :js-ffi :state
       :ns $ %{} 'NsEntry $ :code
@@ -100,7 +100,7 @@
           :code $ quote $ defn on-control! (control)
             reset! *reel $ typed/apply-control updater @*reel control
             , &unit
-          :schema $ quote $ Fn typed/Control (-> Unit) (:features :state)
+          :schema $ quote $ Fn typed/Control (-> Unit) (:features :io :state)
         'persist-storage! $ %{} 'CodeEntry
           :code $ quote $ defn persist-storage! ()
             let
